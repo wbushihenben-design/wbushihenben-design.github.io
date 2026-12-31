@@ -1,0 +1,44 @@
+[
+  {
+    "slug": "why-temp-mail-fails-openai-tiktok-icloud-otp-python",
+    "date": "2026-12-31",
+    "title": "Why Disposable Temp-Mail Fails on OpenAI & TikTok (And How to Automate Clean iCloud Email OTPs in Python)",
+    "description": "Public temp-mail domains get blocked instantly on OpenAI, ChatGPT, Claude, Cursor & TikTok. Here is how to automate clean Apple @icloud.com OTP verifications in 10 lines of Python.",
+    "tags": [
+      "python",
+      "openai",
+      "email-otp",
+      "icloud"
+    ],
+    "canonical": "https://otp.lionbaobao.com/guides/openai-chatgpt-email-verification",
+    "body_html": "<p>If you automate signups, QA pipelines, or multi-account workflows on <strong>OpenAI / ChatGPT, Claude, Cursor, TikTok, or Instagram</strong>, public disposable email domains fail almost immediately. Anti-abuse filters maintain live blocklists of public temp-mail MX records and newly registered domains.</p>\n<h2>Why Apple <code>@icloud.com</code> Hide-My-Email Passes Cleanly</h2>\n<p>Authentic Apple iCloud addresses carry first-party Apple consumer mail reputation. Instead of fighting disposable-domain bans or maintaining brittle IMAP polling scripts, <a href=\"https://otp.lionbaobao.com/?ref=W9PPP9R4\">LionOTP</a> provides a live pool of <strong>36,000+ clean iCloud mailboxes</strong> (+1,000/hr) isolated per platform at <strong>~$0.005 / OTP (2 credits)</strong>.</p>\n<h2>10-Line Python Integration (Zero Dependencies)</h2>\n<p>Grab our open-source SDK at <a href=\"https://github.com/wbushihenben-design/lionotp-sdk\">wbushihenben-design/lionotp-sdk</a>:</p>\n<pre><code>from python.lionotp import LionOTPClient\n\nclient = LionOTPClient(api_key=\"YOUR_LIONOTP_API_KEY\")\n\n# 1. Allocate a fresh, clean @icloud.com address for OpenAI / ChatGPT\nact = client.get_activation(service=\"openai\")\nprint(\"Clean iCloud Email:\", act[\"email\"])\n\n# 2. Wait automatically for the extracted 6-digit OTP code or verify link\nresult = client.wait_for_code(act[\"id\"], timeout=180, poll_interval=3)\nprint(\"OTP Code:\", result.get(\"code\"), \"Link:\", result.get(\"link\"))</code></pre>\n<p>Unused activations cancel cleanly with automatic credit refunds via <code>client.cancel_activation(act[\"id\"])</code>.</p>"
+  },
+  {
+    "slug": "replace-brittle-imap-with-smsbower-email-otp-api-nodejs",
+    "date": "2026-12-31",
+    "title": "Replacing Brittle IMAP Scripts with a Drop-In SMSBower-Compatible Email OTP REST API (Node.js & cURL)",
+    "description": "Stop parsing random HTML emails over IMAP. Switch your Node.js or Python automation to a clean SMSBower-compatible REST API backed by 36,000+ iCloud mailboxes.",
+    "tags": [
+      "nodejs",
+      "api",
+      "smsbower",
+      "automation"
+    ],
+    "canonical": "https://otp.lionbaobao.com/guides/smsbower-email-otp-api",
+    "body_html": "<p>Custom IMAP bots break constantly: providers throttle concurrent connections, change HTML verification templates, or silently route verification emails to spam.</p>\n<h2>Drop-In SMSBower-Compatible Endpoints</h2>\n<p><a href=\"https://otp.lionbaobao.com/?ref=W9PPP9R4\">LionOTP</a> implements the familiar SMSBower REST contract over HTTPS with automatic regex OTP extraction and verification link parsing:</p>\n<pre><code># 1. Check credit balance\ncurl \"https://otp.lionbaobao.com/api/mail/getBalance?api_key=YOUR_KEY\"\n\n# 2. List all 58+ platforms &amp; live iCloud stock\ncurl \"https://otp.lionbaobao.com/api/mail/getPriceRests?api_key=YOUR_KEY\"\n\n# 3. Allocate a clean iCloud mailbox for TikTok / OpenAI / Instagram\ncurl \"https://otp.lionbaobao.com/api/mail/getActivation?api_key=YOUR_KEY&amp;service=tiktok\"\n\n# 4. Retrieve parsed OTP code &amp; verification URL\ncurl \"https://otp.lionbaobao.com/api/mail/getCode?api_key=YOUR_KEY&amp;id=ACTIVATION_ID\"</code></pre>\n<h2>Zero-Dependency Node.js 18+ Example</h2>\n<pre><code>import { LionOTPClient } from \"./node/lionotp.mjs\";\n\nconst client = new LionOTPClient(process.env.LIONOTP_API_KEY);\nconst act = await client.getActivation(\"tiktok\");\nconsole.log(\"Allocated email:\", act.email);\nconst otp = await client.waitForCode(act.id, { timeoutSec: 180, intervalSec: 3 });\nconsole.log(\"Code:\", otp.code, \"Verify link:\", otp.link);</code></pre>\n<p>Full MIT-licensed code: <a href=\"https://github.com/wbushihenben-design/lionotp-sdk\">github.com/wbushihenben-design/lionotp-sdk</a>.</p>"
+  },
+  {
+    "slug": "zero-password-telegram-mini-app-auth-usdt-otp-push",
+    "date": "2026-12-31",
+    "title": "How We Shipped Zero-Password Telegram Mini App Auth & Real-Time OTP Push in Go",
+    "description": "Architecture notes on verifying Telegram WebApp initData via HMAC-SHA256 in Go, pushing email OTPs straight to Telegram chats, and low-fee USDT-BEP20 self-service top-ups.",
+    "tags": [
+      "telegram",
+      "golang",
+      "usdt",
+      "architecture"
+    ],
+    "canonical": "",
+    "body_html": "<p>For international developer tools, signup friction kills conversion. Typing emails, setting passwords, and solving captchas makes half of mobile visitors bounce before their first test.</p>\n<h2>1. Cryptographic 1-Tap Login via <code>Telegram.WebApp.initData</code></h2>\n<p>Inside a Telegram Mini App, Telegram signs the active user payload with <code>HMAC_SHA256(HMAC_SHA256(\"WebAppData\", bot_token), data_check_string)</code>. Verifying this signature server-side in Go lets LionOTP create or resume a user session in under 50ms—zero passwords required.</p>\n<h2>2. Sub-Second OTP Push to Telegram</h2>\n<p>Instead of forcing users to stare at a web tab waiting for a 6-digit email code, our Go poller triggers a Telegram Bot push the instant the verification email lands, complete with tap-to-copy <code>&lt;code&gt;</code> formatting and a direct verification button.</p>\n<h2>3. Low-Fee Crypto Top-Ups (BEP20 &amp; TRC20)</h2>\n<p>For micro-transactions (2 credits ≈ $0.005/OTP), gas fees matter. Supporting <strong>USDT-BEP20 (BSC, ~$0.03 fee)</strong> alongside USDT-TRC20 with unique 2-decimal matching lets users top up automatically 24/7 with zero manual approval.</p>"
+  }
+]

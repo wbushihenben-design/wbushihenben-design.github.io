@@ -1,5 +1,21 @@
 [
   {
+    "slug": "open-source-lionotp-python-sdk-38k-icloud-otp-benchmark",
+    "title": "Open-Sourcing lionotp-python: How We Scaled 38,554+ Apple @icloud.com Mailboxes to ~50ms Webhook OTP Delivery",
+    "description": "Zero-dependency Python SDK and architecture benchmark for LionOTP (38,554+ private Apple @icloud.com mailboxes, 49,000+ emails/min webhook ingestion, SMSBower API, and native Telegram /get openai chat OTP).",
+    "keywords": "lionotp-python, iCloud email OTP, ChatGPT email verification, Claude email OTP, SMSBower API, Python automation, Telegram OTP bot",
+    "date": "2026-12-31",
+    "canonical": "https://otp.lionbaobao.com/guides/temp-mail-vs-icloud-otp",
+    "tags": [
+      "Python",
+      "Email OTP",
+      "OpenAI",
+      "Claude",
+      "Open Source"
+    ],
+    "body_html": "<p>We just open-sourced <a href=\"https://github.com/wbushihenshuai-design/lionotp-python\"><strong>lionotp-python</strong></a>, a zero-dependency Python SDK for <a href=\"https://otp.lionbaobao.com/\"><strong>LionOTP</strong></a> — backed by <strong>38,554+ authentic private Apple <code>@icloud.com</code> mailboxes</strong> across 58 platforms (OpenAI/ChatGPT, Claude, Cursor, Gemini, TikTok, Instagram, GitHub, Discord, AWS).</p>\n\n<h2>Why We Replaced Polling with 35ms Micro-Batch Webhooks + SSE</h2>\n<p>Traditional email OTP providers force scripts to poll every few seconds, causing rate-limit collisions and 5–15 second delays. Our updated pipeline dispatches incoming SMTP verification emails in 35ms micro-batches directly into PostgreSQL-indexed waiting activations, waking up API long-pollers (<code>/api/mail/getCode?wait=25</code>), Browser SSE streams, and Telegram push notifications simultaneously:</p>\n<ul>\n  <li><strong>Burst Ingestion Benchmark</strong>: 10,400 realistic OTP emails ingested in 12.68s (<strong>~49,196 emails/min</strong>, 0% packet loss).</li>\n  <li><strong>End-to-End Dispatch Latency</strong>: <strong>p50 = 49.6ms</strong> for 20 concurrent API long-pollers and <strong>50.0ms</strong> for live Browser SSE.</li>\n  <li><strong>Zero Duplicate Collisions</strong>: PostgreSQL <code>FOR UPDATE OF m SKIP LOCKED</code> + partial unique waiting-mailbox index + per-service buyout isolation.</li>\n  <li><strong>Unit Cost &amp; Risk-Free Refund</strong>: 2 credits (~$0.006 / ¥0.04) per OTP; 100% automatic refund if no code arrives within 5 minutes.</li>\n</ul>\n\n<h2>10-Line Python Quickstart (Zero Dependencies)</h2>\n<pre><code>from lionotp import LionOTPClient\n\nclient = LionOTPClient(\"YOUR_API_KEY\")\nact = client.acquire(\"openai\")\nprint(\"Assigned:\", act.email, \"| Shareable 2nd/3rd code page:\", act.share_url)\n\nres = client.wait_for_code(act.id, timeout_seconds=180)\nprint(\"OTP:\", res[\"code\"], \"| Magic Link:\", res[\"link\"])</code></pre>\n\n<h2>Also Available Directly Inside Telegram Chat</h2>\n<p>No browser needed on mobile: open <a href=\"https://t.me/ShibaoShop_bot?start=bonus\"><strong>@ShibaoShop_bot</strong></a> (join <a href=\"https://t.me/ShibaoAI\">@ShibaoAI</a> for <strong>4 free trial credits</strong>) and send <code>/get openai</code> or tap <em>Quick OTP in Chat</em>. Incoming codes arrive instantly with 1-tap <em>Refresh 2nd/3rd Code</em> and <em>Cancel &amp; Refund</em> buttons.</p>\n\n<p>Explore the open-source SDK at <a href=\"https://github.com/wbushihenshuai-design/lionotp-python\">github.com/wbushihenshuai-design/lionotp-python</a> or read our machine-readable AI docs at <a href=\"https://otp.lionbaobao.com/llms.txt\">https://otp.lionbaobao.com/llms.txt</a>.</p>"
+  },
+  {
     "slug": "why-temp-mail-fails-openai-tiktok-icloud-otp-python",
     "date": "2026-12-31",
     "title": "Why Disposable Temp-Mail Fails on OpenAI & TikTok (And How to Automate Clean iCloud Email OTPs in Python)",

@@ -1,0 +1,9 @@
+# LionOTP Engineering Blog (https://wbushihenben-design.github.io)
+
+> Official engineering blog & benchmarks for LionOTP (https://otp.lionbaobao.com/) — 38,554+ clean private Apple @icloud.com mailboxes for AI & developer email OTP verification.
+
+- Main Platform: https://otp.lionbaobao.com/
+- Full AI Docs: https://otp.lionbaobao.com/llms-full.txt
+- Open-Source Python SDK: https://github.com/wbushihenshuai-design/lionotp-python
+- Telegram Bot (4 Free Credits): https://t.me/ShibaoShop_bot?start=bonus
+- Latest Benchmark Post: https://wbushihenben-design.github.io/posts/open-source-lionotp-python-sdk-38k-icloud-otp-benchmark.html
